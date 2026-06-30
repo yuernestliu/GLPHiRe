@@ -1,0 +1,26 @@
+# Parameters for the peptide docking and selection script
+# Each parameter is defined in the format: key = value
+
+# Initial peptide pool - a list of peptide sequences
+csv_file = 'GLP1.csv'
+
+# List of pdb files used for docking
+pdb_files = ['GCGR_7V35.pdb', 'GIPR_7FIN.pdb', 'GLP1R_7VBH.pdb']
+
+# Number of new peptides generated in each iteration
+N_newPiptide = 10000
+
+# Number of peptides selected from the helixpool for docking in each iteration
+N_for_docking = 10
+
+# Number of top-scoring peptides to put back into the original pool after docking
+N_putBack = 1
+
+# Maximum number of peptides in the output file to stop the iterations
+max_peptide_count = 10
+
+# Maximum number of iterations to perform
+max_iterations = 7
+
+# Score threshold for selecting peptides (selects peptides with scores below this threshold)
+threshold = 0.9
