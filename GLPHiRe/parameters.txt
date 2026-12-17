@@ -1,0 +1,18 @@
+# Input paths are relative to the repository root.
+csv_file = 'GLP1.csv'
+pdb_files = ['GCGR_7V35.pdb', 'GIPR_7FIN.pdb', 'GLP1R_7VBH.pdb']
+
+# Receptor-specific reference scores from Table S1.
+reference_file = 'seed_scores_S1.csv'
+
+# Sequences generated and candidates selected for refinement per iteration.
+N_newPiptide = 10000
+N_for_docking = 10
+
+# At most one eligible feedback sequence per completed iteration (weight 90).
+N_putBack = 1
+threshold = 0.90
+
+# Stop after a complete iteration when either limit is reached.
+max_peptide_count = 10
+max_iterations = 7
