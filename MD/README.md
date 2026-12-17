@@ -1,4 +1,4 @@
-# GLPHiRe | Step 7
+# GLPHiRe | 1 µs MD Production
 
 27 selected 1 µs simulations of p21, p25 and p31 with GLP-1R, GCGR and GIPR. Each complex has three directories, `rep1`, `rep2` and `rep3`.
 
