@@ -3,7 +3,7 @@ csv_file = 'GLP1.csv'
 pdb_files = ['GCGR_7V35.pdb', 'GIPR_7FIN.pdb', 'GLP1R_7VBH.pdb']
 
 # Receptor-specific reference scores from Table S1.
-reference_file = 'seed_scores_S1.csv'
+reference_file = 'docking_scores_origin.csv'
 
 # Sequences generated and candidates selected for refinement per iteration.
 N_newPiptide = 10000

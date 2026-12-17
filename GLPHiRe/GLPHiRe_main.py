@@ -40,7 +40,7 @@ def load_inputs(params):
         raise ValueError("The reference panel must contain one row per seed sequence")
     counts = tuple(int(refs[r].count()) for r in RECEPTORS)
     panel = Path(params["reference_file"]).name
-    expected = (7, 6, 6) if panel == "seed_scores_S1.csv" else (len(peptides),) * 3
+    expected = (7, 6, 6)  # GLP-1R, GCGR and GIPR in Table S1
     if counts != expected:
         raise ValueError(f"Unexpected reference coverage for {panel}: {counts}")
     limits = reference_limits(refs)

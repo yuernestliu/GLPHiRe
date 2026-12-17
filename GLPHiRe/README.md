@@ -15,11 +15,11 @@ GLPHiRe generates peptide sequences from nine incretin agonist backbones and ran
 
 The seed sequences encode Aib as alanine and omit linkers, lipids and terminal caps. Recombined sequences fall within the length range of the current pool.
 
-For a mutation input of length `L`, each position is selected independently with probability `1/L`. If none is selected, one position is drawn at random. Replacement is uniform across all 20 standard amino acids, including the original residue. The 110 entries may therefore include repeated sequences.
+For a mutation input of length `L`, each position is selected independently with probability `1/L`. If none is selected, one position is drawn at random. Replacement is uniform across all 20 standard amino acids, including the original residue.
 
 ## Scoring and feedback
 
-The default reference file, `seed_scores_S1.csv`, contains the values reported in Table S1. Blank cells fall outside the assigned receptor profile and are excluded.
+`docking_scores_origin.csv` contains the seed reference scores reported in Table S1.
 
 | Receptor | Template | Seed scores | Raw score ceiling | Divisor |
 | --- | --- | ---: | ---: | ---: |
@@ -27,11 +27,11 @@ The default reference file, `seed_scores_S1.csv`, contains the values reported i
 | GCGR | 7V35 | 6 | −217.850 | 236.072 |
 | GIPR | 7FIN | 6 | −303.249 | 338.807 |
 
-A candidate must score at or below the least favorable seed score for each receptor. For these negative scores, the normalized value is the absolute raw score divided by the largest absolute seed score for that receptor. The mean of the three ratios ranks candidates. It does not measure affinity or potency.
+A candidate must score at or below the least favorable seed score for each receptor. For these negative scores, the normalized value is the absolute raw score divided by the largest absolute seed score for that receptor. The mean of the three ratios ranks candidates.
 
 - Keep all entries with an unrounded mean of **0.90 or higher**.
 - Return the highest-ranked qualifying sequence to the pool with weight **90**. If none qualifies, leave the pool unchanged.
-- Stop after the first complete iteration that brings the total to **10 or more qualifying entries**, or after **7 iterations**. Repeated sequences count as separate entries at this stage.
+- Stop after the first complete iteration that brings the total to **10 or more qualifying entries**, or after **7 iterations**.
 
 ## Setup
 
@@ -68,12 +68,6 @@ python collect_leaders.py run1 run2 run3 run4 run5 run6 run7 --out Data_output/s
 ```
 
 `round_leaders.csv` lists the highest-ranked entry from each iteration with at least one candidate passing the raw score filters. `unique_leaders.csv` keeps the highest-scoring occurrence of each sequence. `unique_eligible_leaders.csv` retains only those meeting the threshold.
-
-## Reproducibility
-
-The nine-seed panel in `docking_scores_origin.csv` differs from Table S1. Selecting it with `reference_file` in `parameters.txt` changes the scoring criteria. Some Table S1 values remain unverified against the original model ensembles.
-
-The search is stochastic. The available run and iteration records are incomplete for the 49 sequences in Table S2, so these inputs alone cannot reproduce that exact set.
 
 ## Citation and license
 

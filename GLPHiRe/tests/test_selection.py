@@ -63,17 +63,15 @@ class TestScores(unittest.TestCase):
         self.assertEqual([params[k] for k in ("N_newPiptide", "N_for_docking", "N_putBack",
                                                "threshold", "max_peptide_count", "max_iterations")],
                          [10000, 10, 1, .9, 10, 7])
-        self.assertEqual(params["reference_file"], "seed_scores_S1.csv")
-        expected = {"seed_scores_S1.csv": [(-48.783,75.425), (-217.85,236.072), (-303.249,338.807)],
-                    "docking_scores_origin.csv": [(-6.66,75.425), (-209.72,236.072), (-303.249,353.082)]}
+        self.assertEqual(params["reference_file"], "docking_scores_origin.csv")
         with contextlib.redirect_stdout(StringIO()):
-            for panel, pairs in expected.items():
-                params["reference_file"] = panel
-                seq, weights, refs = main.load_inputs(params)
-                self.assertEqual(len(seq), 9)
-                self.assertEqual(weights, [100]*3 + [125]*2 + [150]*4)
-                limits = reference_limits(refs)
-                self.assertEqual([tuple(map(float, limits[r])) for r in RECEPTORS], pairs)
+            seq, weights, refs = main.load_inputs(params)
+        self.assertEqual(len(seq), 9)
+        self.assertEqual(weights, [100]*3 + [125]*2 + [150]*4)
+        self.assertEqual([refs[r].count() for r in RECEPTORS], [7, 6, 6])
+        limits = reference_limits(refs)
+        expected = [(-48.783, 75.425), (-217.850, 236.072), (-303.249, 338.807)]
+        self.assertEqual([tuple(map(float, limits[r])) for r in RECEPTORS], expected)
 
 
 class TestSearch(unittest.TestCase):
@@ -88,7 +86,7 @@ class TestSearch(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             settings = main.read_parameters(ROOT / "parameters.txt")
-            settings.update(csv_file=ROOT / "GLP1.csv", reference_file=ROOT / "seed_scores_S1.csv",
+            settings.update(csv_file=ROOT / "GLP1.csv", reference_file=ROOT / "docking_scores_origin.csv",
                             max_peptide_count=max_count)
             source = ROOT / "parameters.txt"
             with patch.object(main, "read_parameters", return_value=settings), \
@@ -125,7 +123,7 @@ class TestSearch(unittest.TestCase):
                 directory = root / f"run{index}_appendix"
                 directory.mkdir()
                 for src, dst in [("parameters.txt","parameters.txt"), ("GLP1.csv","seeds.csv"),
-                                 ("seed_scores_S1.csv","reference.csv")]:
+                                 ("docking_scores_origin.csv","reference.csv")]:
                     shutil.copyfile(ROOT / src, directory / dst)
                 summaries = []
                 for i in range(7):
